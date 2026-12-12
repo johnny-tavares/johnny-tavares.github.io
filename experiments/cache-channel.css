@@ -3,3 +3,26 @@
 .embedded .lab-nav,.embedded .lab-intro,.embedded .lab-notes,.embedded .lab-footer,.embedded #sender-note,.embedded .station>p,.embedded .process-label,.embedded .trace-heading,.embedded .metrics,.embedded .message-control label span,.embedded #replay{display:none}
 .embedded .lab{padding:20px;max-width:none}.embedded .controls{gap:8px}.embedded .message-control{min-width:140px}.embedded .controls .btn{font-size:.7rem;padding:10px 12px}.embedded .noise-control{grid-template-columns:190px minmax(80px,1fr);margin:14px 0}.embedded .noise-control p{display:none}.embedded .noise-control label{font-size:.75rem}.embedded .workbench{grid-template-columns:1fr 1.15fr 1fr}.embedded .station{padding:16px}.embedded .station+.station{border-left:1px solid var(--border-color);border-top:0}.embedded .station h2{font-size:.8rem;margin:8px 0 12px}.embedded .station .eyebrow{font-size:.6rem;letter-spacing:.04em}.embedded .big-char{font-size:2rem;height:46px}.embedded .bit{font-size:.65rem;padding:3px}.embedded .bits{gap:3px}.embedded .cache-line{min-height:80px;padding:8px}.embedded .cache-line strong{font-size:1rem}.embedded .cache-line>span{font-size:.6rem}.embedded .interference{font-size:.6rem;min-height:30px;margin-top:7px}.embedded .measurement{min-height:50px}.embedded .measurement strong{font-size:2rem}.embedded .measurement span{font-size:.6rem}.embedded .received-label{margin-top:12px}.embedded .received{font-size:1rem;min-height:25px}.embedded .trace-section{margin-top:12px}.embedded #trace{height:76px;margin-top:0}.embedded .playback-status{font-size:.65rem;margin-top:12px}.embedded .station #decision{display:block;font-size:.65rem;margin:6px 0;min-height:32px}
 @media(max-width:650px){.embedded .lab{padding:14px}.embedded .controls .btn{flex-grow:0}.embedded .message-control{flex-basis:100%}.embedded .noise-control{grid-template-columns:170px 1fr;gap:5px}.embedded .workbench{grid-template-columns:1fr 1fr}.embedded .station{padding:12px}.embedded .cache-station{grid-column:1/-1;grid-row:1;border-bottom:1px solid var(--border-color)}.embedded .station.cache-station{border-left:0}.embedded .cache-visual{display:flex;align-items:center;gap:12px;padding-top:0}.embedded .cache-line{flex:1;min-height:72px}.embedded .interference{flex:1}.embedded .station .eyebrow{font-size:.55rem}.embedded .playback-status{gap:8px}.embedded #trace{height:65px}}
+
+/* Keep the compact lab legible alongside the portfolio body text. */
+.lab-intro h1{font-size:clamp(2.3rem,4.5vw,3.6rem)}
+.lab-intro .intro-note,.lab .noise-control p,.lab .playback-status,.lab .metrics,.lab .trace-heading span{font-size:.875rem}
+.embedded .controls .btn{font-size:.85rem}
+.embedded .message-control label,.embedded .noise-control label,.embedded .station .eyebrow,.embedded .cache-line>span,.embedded .interference,.embedded .measurement span,.embedded .received-label,.embedded .playback-status,.embedded .station #decision{font-size:.8rem}
+.embedded .station h2{font-size:.95rem}
+.embedded .bit{font-size:.8rem;padding:4px}
+.embedded .cache-line strong{font-size:1.1rem}
+.embedded .cache-line{min-height:100px}
+.embedded .station{min-width:0}
+.embedded .noise-control{grid-template-columns:230px minmax(60px,1fr)}
+@media(max-width:650px){.embedded .noise-control{grid-template-columns:1fr;gap:8px}.embedded .station .eyebrow{font-size:.75rem}.embedded .cache-visual{align-items:stretch}.embedded .cache-line,.embedded .interference{min-width:0}.embedded .playback-status{flex-wrap:wrap}.embedded .station{padding:12px}.embedded .station h2{font-size:.9rem}}
+
+.lab #trace{height:160px}.lab #trace text{font:12px monospace}
+
+/* Labels are HTML text so chart scaling cannot shrink them. */
+.trace-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 12px;font:1rem/1.5 Inter,Arial,sans-serif;color:#c4cdcf}
+.trace-caption strong{font-weight:500;color:var(--text-primary)}
+.trace-plot{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px}
+.trace-axis{display:flex;flex-direction:column;justify-content:space-between;padding:8px 0;font:1rem/1.5 Inter,Arial,sans-serif;color:#c4cdcf}
+.lab .trace-plot #trace{margin-top:0;height:160px}
+@media(max-width:650px){.trace-caption{display:block}.trace-caption>span{display:block;margin-top:4px}.trace-plot{grid-template-columns:78px minmax(0,1fr);gap:8px}}

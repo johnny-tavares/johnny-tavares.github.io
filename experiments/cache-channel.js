@@ -45,11 +45,11 @@
   }
   function drawTrace(seen) {
     const svg = $('trace'), ns = 'http://www.w3.org/2000/svg'; svg.replaceChildren();
+    const width = Math.max(280, svg.clientWidth);
+    svg.setAttribute('viewBox', `0 0 ${width} 160`);
     function add(tag, attrs, text) { const el = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v)); if(text) el.textContent = text; svg.append(el); }
-    add('line', {x1:45,y1:89,x2:945,y2:89,stroke:'#596468','stroke-dasharray':'4 5'});
-    add('text', {x:50,y:82}, 'Fixed decision boundary');
-    add('text', {x:8,y:25}, 'slow'); add('text', {x:8,y:145}, 'fast');
-    seen.forEach((s,i) => { const x = 52 + i / Math.max(samples.length-1,1) * 885, y = 147 - s.time / 180 * 137; add('line',{x1:x,y1:148,x2:x,y2:y,stroke:s.error ? '#edb86c' : s.decoded ? '#00e5ff' : '#737e83','stroke-width':Math.min(6,650/samples.length)}); });
+    add('line', {x1:45,y1:89,x2:width - 15,y2:89,stroke:'#596468','stroke-dasharray':'4 5'});
+    seen.forEach((s,i) => { const x = 52 + i / Math.max(samples.length-1,1) * (width - 75), y = 147 - s.time / 180 * 137; add('line',{x1:x,y1:148,x2:x,y2:y,stroke:s.error ? '#edb86c' : s.decoded ? '#00e5ff' : '#737e83','stroke-width':Math.min(6,650/samples.length)}); });
     svg.setAttribute('aria-label', `Timing trace: ${seen.length} samples, ${seen.filter(s=>s.error).length} incorrect bits. Fast readings are below the fixed decision boundary.`);
   }
   $('message-form').addEventListener('submit', e => {e.preventDefault(); if(reset()) play();});
@@ -60,6 +60,7 @@
   $('message').addEventListener('input', () => {stop(); $('pause').disabled = true; $('status').textContent = 'Message changed. Send or step to begin a new transmission.';});
   document.addEventListener('visibilitychange', () => {if(document.hidden && timer) stop();});
   reset();
+  new ResizeObserver(() => drawTrace(samples.slice(0, position))).observe($('trace'));
   if (document.body.classList.contains('embedded') && window.parent !== window) {
     const reportHeight = () => window.parent.postMessage({type:'cache-lab-height', height:Math.ceil(document.body.getBoundingClientRect().height)}, window.location.origin);
     new ResizeObserver(reportHeight).observe(document.body);
